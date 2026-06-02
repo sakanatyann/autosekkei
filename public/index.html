@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>設計自動化アプリ</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI結果補強</p>
+        <h1>担保票・シナリオテスト設計書 整形支援</h1>
+      </div>
+      <div class="status" id="engineStatus">無料: AI返答貼り付け方式</div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel input-panel" aria-label="AI返答入力">
+        <div class="panel-header">
+          <div>
+            <h2>AIの返答</h2>
+            <p>ChatGPT/Codexで作成した観点、担保票、シナリオフロー、シナリオテスト設計書を貼り付けます。</p>
+          </div>
+          <label class="file-button">
+            <input id="fileInput" type="file" accept=".txt,.md,.csv,.log" />
+            読み込み
+          </label>
+        </div>
+        <textarea id="aiInput" spellcheck="false" placeholder="ここにChatGPT/Codexの返答を貼り付けてください。"></textarea>
+
+        <div class="format-box">
+          <div class="format-header">
+            <div>
+              <h2>会社別フォーマット</h2>
+              <p>列名、採番、レビュー観点、出力ルールを入力します。</p>
+            </div>
+            <div class="action-row compact">
+              <button id="formatSampleButton">雛形</button>
+              <button id="saveFormatButton">保存</button>
+            </div>
+          </div>
+          <textarea id="formatInput" spellcheck="false" placeholder="例: 担保票の列名、シナリオ設計書の列名、優先度ルール、状態の選択肢など"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="primary" id="enhanceButton">AI結果を補強</button>
+          <button id="sampleButton">貼り付け例</button>
+          <button id="clearButton">クリア</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-label="補強結果">
+        <div class="panel-header">
+          <div>
+            <h2 id="resultTitle">補強結果</h2>
+            <p id="resultSummary">AIの返答を貼り付けると、担保票とシナリオ設計書を分離して不足を確認します。</p>
+          </div>
+          <div class="action-row compact">
+            <button id="copyButton" disabled>コピー</button>
+            <button id="downloadTxtButton" disabled>TXT</button>
+            <button id="downloadCsvButton" disabled>CSV</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="coverage" role="tab">担保票</button>
+          <button class="tab" data-tab="flows" role="tab">シナリオフロー</button>
+          <button class="tab" data-tab="scenarios" role="tab">シナリオ設計書</button>
+          <button class="tab" data-tab="warnings" role="tab">不足・警告</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <strong>AIが作った成果物をアプリで補強します。</strong>
+          <span>担保IDとシナリオの紐づけ、抽象的な手順、セクション不足を確認します。</span>
+        </div>
+
+        <div class="table-wrap hidden" id="coverageView">
+          <table id="coverageTable" aria-label="担保票"></table>
+        </div>
+
+        <div class="text-view hidden" id="flowsView">
+          <pre id="flowsOutput" aria-label="シナリオフロー"></pre>
+        </div>
+
+        <div class="table-wrap hidden" id="scenariosView">
+          <table id="scenariosTable" aria-label="シナリオ設計書"></table>
+        </div>
+
+        <div class="text-view hidden" id="warningsView">
+          <pre id="warningsOutput" aria-label="不足・警告"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
